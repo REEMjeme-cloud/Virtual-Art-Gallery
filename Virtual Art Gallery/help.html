@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Help Center</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)),
+                  url('https://plus.unsplash.com/premium_photo-1706430433607-48f37bdd71b8?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NXx8dmlydHVhbCUyMGFydCUyMGdhbGxlcnklMjBiYWNrZ3JvdW5kfGVufDB8fDB8fHww') 
+                  no-repeat center center/cover;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .help-container {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+      width: 100%;
+      max-width: 800px;
+      text-align: center;
+    }
+
+    .help-container h2 {
+      font-size: 2em;
+      margin-bottom: 20px;
+      text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+    }
+
+    .faq-section {
+      margin-top: 20px;
+      text-align: left;
+    }
+
+    .faq-item {
+      margin-bottom: 15px;
+    }
+
+    .faq-item button {
+      width: 100%;
+      padding: 10px;
+      background: #767676;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 1em;
+      text-align: left;
+      transition: background 0.3s ease;
+    }
+
+    .faq-item button:hover {
+      background: gray;
+    }
+
+    .faq-item .answer {
+      display: none;
+      padding: 10px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 5px;
+      margin-top: 5px;
+      color: #ccc;
+    }
+
+    .faq-item button.active + .answer {
+      display: block;
+    }
+
+    .contact-support {
+      margin-top: 30px;
+      padding: 12px;
+      background: #eb0000;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 1em;
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+    .contact-support:hover {
+      background: gray;
+      transform: scale(1.05);
+    }
+
+    @media (max-width: 480px) {
+      .help-container {
+        padding: 20px;
+      }
+
+      .help-container h2 {
+        font-size: 1.5em;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="help-container">
+    <h2>FAQ</h2>
+    <div class="faq-section">
+      <!-- FAQ Item 1 -->
+      <div class="faq-item">
+        <button onclick="toggleAnswer(this)">What is the purpose of this website?</button>
+        <div class="answer">
+          This website is designed to showcase art exhibitions, connect artists, and provide a platform for art enthusiasts to explore creativity.
+        </div>
+      </div>
+      <!-- FAQ Item 2 -->
+      <div class="faq-item">
+        <button onclick="toggleAnswer(this)">Are the exhibitions available in multiple languages?
+        </button>
+        <div class="answer">
+          Currently, exhibitions are presented in English, but we are working on adding multilingual support in the future.
+        </div>
+      </div>
+      <!-- FAQ Item 3 -->
+      <div class="faq-item">
+        <button onclick="toggleAnswer(this)">Can I visit ArtVerse exhibitions in person?
+        </button>
+        <div class="answer">
+          Yes, selected exhibitions are hosted at physical gallery locations. Event details, including time and address, are listed on each exhibition page.
+        </div>
+      </div>
+    </div>
+    <button class="contact-support" onclick="window.location.href='contact us.html'">Contact Support</button>
+  </div>
+
+  <script>
+    function toggleAnswer(button) {
+      button.classList.toggle('active');
+    }
+  </script>
+</body>
+</html>

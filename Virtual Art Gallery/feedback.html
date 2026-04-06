@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feedback</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)),
+                  url('https://plus.unsplash.com/premium_photo-1706430433607-48f37bdd71b8?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NXx8dmlydHVhbCUyMGFydCUyMGdhbGxlcnklMjBiYWNrZ3JvdW5kfGVufDB8fDB8fHww') 
+                  no-repeat center center/cover;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .feedback-container {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+      width: 100%;
+      max-width: 600px;
+      text-align: center;
+    }
+
+    .feedback-container h2 {
+      font-size: 2em;
+      margin-bottom: 20px;
+      text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+      color: white;
+    }
+
+    .feedback-container p {
+      font-size: 1em;
+      margin-bottom: 20px;
+      color: #ccc;
+    }
+
+    .feedback-container form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .feedback-container input,
+    .feedback-container textarea {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      font-size: 1em;
+      outline: none;
+    }
+
+    .feedback-container input:focus,
+    .feedback-container textarea:focus {
+      border: 2px solid #eb0000;
+      box-shadow: 0 0 10px #eb0000;
+    }
+
+    .feedback-container textarea {
+      resize: none;
+      height: 100px;
+    }
+
+    .feedback-container button {
+      padding: 12px;
+      background: #eb0000;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 1em;
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+    .feedback-container button:hover {
+      background: gray;
+      transform: scale(1.05);
+    }
+
+    @media (max-width: 480px) {
+      .feedback-container {
+        padding: 20px;
+      }
+
+      .feedback-container h2 {
+        font-size: 1.5em;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="feedback-container">
+    <h2>Your Feedback</h2>
+    <p>Let us know your thoughts and suggestions to improve your experience.</p>
+    <form action="#" method="POST">
+      <input type="email" name="email" placeholder="Your Email" required>
+      <textarea name="feedback" placeholder="Your Feedback" required></textarea>
+      <button type="submit">Submit Feedback</button>
+    </form>
+  </div>
+</body>
+</html>

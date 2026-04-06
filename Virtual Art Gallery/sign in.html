@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body, html {
+      height: 100%;
+    }
+
+    body {
+      background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+                  url('https://plus.unsplash.com/premium_photo-1706430433607-48f37bdd71b8?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NXx8dmlydHVhbCUyMGFydCUyMGdhbGxlcnklMjBiYWNrZ3JvdW5kfGVufDB8fDB8fHww') 
+                  no-repeat center center/cover;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .signin-container {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+      width: 300px;
+      color: white;
+      text-align: center;
+    }
+
+    .signin-container h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      font-size: 1.8em;
+      text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+    }
+
+    .signin-container .input-group {
+      position: relative;
+      margin-bottom: 15px;
+    }
+
+    .signin-container .input-group i {
+      position: absolute;
+      top: 50%;
+      left: 10px;
+      transform: translateY(-50%);
+      color: #ccc;
+      font-size: 1.2em;
+    }
+
+    .signin-container input {
+      width: 100%;
+      padding: 10px 10px 10px 10px;
+      border: none;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      outline: none;
+      font-size: 1em;
+    }
+
+    .signin-container input:focus {
+      border: 2px solid #eb0000;
+      box-shadow: 0 0 10px #eb0000;
+    }
+
+    .signin-container input::placeholder {
+      color: #ccc;
+    }
+
+    .signin-container button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      background: #eb0000;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 1em;
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+    .signin-container button:hover {
+      background: gray;
+      transform: scale(1.05);
+    }
+
+    .signin-container .link {
+      text-align: center;
+      margin-top: 15px;
+      font-size: 0.9rem;
+    }
+
+    .signin-container .link a {
+      color: #eee;
+      text-decoration: underline;
+    }
+
+    .signin-container .link a:hover {
+      color: gray;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="signin-container">
+    <h2>Sign In</h2>
+    <form id="signinForm">
+      <div class="input-group">
+        <i class="fas fa-envelope"></i>
+        <input type="email" placeholder="Email" required />
+      </div>
+      <div class="input-group">
+        <i class="fas fa-lock"></i>
+        <input type="password" placeholder="Password" required />
+      </div>
+      <button type="submit">Sign In</button>
+      <div class="link">
+        Don't have an account? <a href="sign up.html">Sign Up</a>
+      </div>
+    </form>
+  </div>
+
+</body>
+</html>

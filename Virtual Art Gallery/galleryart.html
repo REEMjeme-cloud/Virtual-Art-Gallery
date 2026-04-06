@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Satisfy&display=swap" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>galleryart</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #0e0e0e;
+      color: white;
+    }
+    header, section, footer {
+      padding: 10px 40px;
+    }
+    header {
+      
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 2em;
+      font-family: "Satisfy", cursive;
+      font-weight: 400;
+      font-style: normal; 
+      color: white;
+      text-shadow: 0 0 10px #eb0000;
+    }
+    header a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      padding: 0 15px;
+      font-size: 1em;
+    }
+    header a:hover {
+      color: #cecece;
+    }
+    .header-button {
+      background-color: #eb0000;
+      color: white;
+      border: none;
+      font-weight: bold;
+      padding: 1px 20px 3px 20px;
+      border-radius: 10px;
+      display: inline-block;
+      cursor: pointer;
+      box-shadow: 0 0 10px #eb0000;
+    }
+    .header-button:hover {
+      color: white;
+      background-color: #cecece;
+      box-shadow: 0 0 15px #cecece;
+    }
+.hero {
+      background: linear-gradient(rgba(0,0,0,0.5),rgba(0,0,0,0.5),rgba(0,0,0,0.5)), 
+                  url('https://plus.unsplash.com/premium_photo-1706430433607-48f37bdd71b8?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NXx8dmlydHVhbCUyMGFydCUyMGdhbGxlcnklMjBiYWNrZ3JvdW5kfGVufDB8fDB8fHww') 
+                  no-repeat center center/cover;
+      height: 90vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      animation: fadeInHero 2s ease-in-out;
+    }
+    @keyframes fadeInHero {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .hero-content {
+      text-align: center;
+    }
+
+    .hero-content h2{
+      font-size: 4em;
+      margin: 0 auto 20px;
+    }
+
+    .hero-content p {
+      max-width: 600px;
+      margin: 0 auto 20px;
+      line-height: 1.6;
+      font-size: 1.2em;
+    }
+    @keyframes glowText {
+      from {
+        text-shadow: 0 0 10px #eb0000, 0 0 20px #eb0000;
+      }
+      to {
+        text-shadow: 0 0 20px #cecece, 0 0 30px #cecece;
+      }
+    }
+    .hero-content input {
+      padding: 8px;
+      border-radius: 10px;
+      border: none;
+      outline: none;
+      margin-top: 10px;
+      width: 250px;
+    }
+
+    .hero-content button {
+      padding: 8px 16px;
+      margin-left: 5px;
+      border: none;
+      outline: none;
+      border-radius: 10px;
+      background-color: #eb0000;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+
+    }
+
+    .hero-content button:hover {
+      background-color: #cecece;
+    }
+    
+    .gallery, .artists, .about-us {
+      background: #121212;
+    }
+    .gallery h2, .artists h2, .about-us h2 {
+      color: #fff;
+      font-size: 2em;
+      margin-bottom: 20px;
+    }
+    .gallery img {
+      width: 100%;
+      max-width: 300px;
+      margin: 10px;
+      border-radius: 10px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .gallery img:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+    }
+
+    .gallery .images {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .gallery{
+      font-size: 1.5em;
+    }
+    .slider-container {
+      position: relative;
+      max-width: 100%;
+      overflow: hidden;
+      margin: 0 auto;
+      border-radius: 20px;
+      box-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
+    }
+    .slider-content {
+      display: flex;
+      transition: transform 0.6s ease-in-out;
+    }
+    .slide {
+      min-width: 100%;
+      height: 500px;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+      flex-shrink: 0;
+      border-radius: 20px;
+      transform: scale(0.95);
+      transition: transform 0.5s ease;
+    }
+    .slide.active {
+      transform: scale(1);
+    }
+    .slide-info {
+      position: absolute;
+      top: 30%;
+      left: 8%;
+      color: white;
+      max-width: 400px;
+    }
+    .slide-info h3 {
+      font-size: 2em;
+      margin: 0;
+    }
+    .slide-info p {
+      font-size: 1em;
+      margin: 10px 0 20px;
+      color: #ccc;
+    }
+    .slide-info button {
+      padding: 10px 20px;
+      background: #eb0000;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .slider-nav {
+      position: absolute;
+      bottom: 15px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+    .slider-nav button {
+      background: rgba(255, 255, 255, 0.1);
+      color: white;
+      border: none;
+      margin: 0 5px;
+      font-size: 1.2em;
+      padding: 8px 12px;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+    .slider-nav button:hover {
+      color: #626262;
+    }
+    .slide-info button:hover{
+      background-color: #cecece;
+    }
+    /* Extra styles for animated artist card */
+    .artists{
+      font-size: 1.5em;
+    }
+.artists .animated-card {
+  position: relative;
+  width: 300px;
+  height: 200px;
+  background-color: #1f1f1f;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  perspective: 1000px;
+  box-shadow: 0 0 0 5px #ffffff20;
+  transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+}
+
+.artists .animated-card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 16px rgba(255, 255, 255, 0.2);
+}
+
+.artists .animated-card .card__content {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  padding: 20px;
+  box-sizing: border-box;
+  background: linear-gradient(rgba(0,0,0,0.5),rgba(0,0,0,0.5),rgba(0,0,0,0.5));
+  transform: rotateX(-90deg);
+  transform-origin: bottom;
+  transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.artists .animated-card:hover .card__content {
+  transform: rotateX(0deg);
+}
+
+.artists .animated-card .card__title {
+  margin: 0;
+  font-size: 24px;
+  color: #fff;
+  font-weight: 700;
+}
+
+.artists .animated-card .card__description {
+  margin: 10px 0 0;
+  font-size: 14px;
+  color: #ffffff;
+  line-height: 1.4;
+}
+.card-image {
+  width: 100%;
+  height: 250px; 
+  object-fit: cover;
+  border-radius: 15px;
+  margin-bottom: 2.5rem;
+}
+
+/* About Us Section */
+.about-us {
+  background-color: #121212;
+  color: white;
+  padding: 60px 50px;
+  display: flex;
+  justify-content: space-between; /* Ensures text is on the left and image is on the right */
+  align-items: center;
+  border-radius: 10px;
+}
+
+.about-us-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between; /* Ensures text is on the left and image is on the far right */
+  align-items: center;
+  gap: 30px;
+  align-items: center;
+  max-width: 1200px;
+  width: 100%;
+}
+
+.about-us-content {
+  flex: 1;
+  text-align: left; /* Aligns text to the left */
+}
+
+.about-us-content h2 {
+  font-size: 2.9em;
+  margin-bottom: 20px;
+  color: white;
+}
+
+.about-us-content p {
+  font-size: 1em;
+  line-height: 1.6;
+  margin-bottom: 20px;
+  color: #ccc;
+}
+
+.learn-more-btn {
+  padding: 8px 16px;
+  background-color: #eb0000;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-size: 0.9em;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.learn-more-btn:hover {
+  background-color: #cecece;
+  color: white;
+  transform: scale(1.05);
+}
+
+.about-us-image {
+  flex: 1;
+  display: flex;
+  justify-content: flex-end; /* Aligns the image to the far right */
+  align-items: center;
+}
+
+.about-us-image img {
+  width: 100%;
+  max-width: 500px;
+  height: auto;
+  border-radius: 10px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+  object-fit: cover;
+}
+    footer {
+      text-align: center;
+      background: #000;
+      padding: 20px;
+      font-size: 0.9em;
+    }
+    .footer-links {
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+.footer-links a {
+  color: #ccc;
+  margin: 0 15px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+  color: #eb0000;
+}
+    footer .social-icons {
+      margin-top: 10px;
+    }
+
+    footer .social-icons a {
+      color: white;
+      margin: 0 10px;
+      font-size: 1.5em;
+      transition: color 0.3s ease;
+    }
+
+    footer .social-icons a:hover {
+      color: #eb0000;
+    }
+    footer .copyright {
+     margin-top: 10px;
+     color: white;
+}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>ArtVerse</h1>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#artists">About the Artists</a>
+      <a href="#about-us">About Us</a>
+      <a href="Sign In.html" class="header-button">Sign In</a>
+    </nav>
+  </header>
+<section class="hero" id="home">
+    <div class="hero-content">
+      <h2>Welcome to ArtVerse</h2>
+      <p>Where art comes to life, discover unique artworks, explore artists’ stories, and dive into a world of creativity.</p>
+      <input type="text" placeholder="Search artworks...">
+      <button>SEARCH</button>
+    </div>
+  </section>
+
+  <section class="gallery" id="gallery">
+    <h2>Gallery</h2>
+    <div class="slider-container">
+      <div class="slider-content">
+        <div class="slide" style="background-image:linear-gradient(rgba(0,0,0,0.5),rgba(0,0,0,0.5),rgba(0,0,0,0.5)), url('https://images.unsplash.com/flagged/photo-1572392640988-ba48d1a74457?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8YXJ0fGVufDB8fDB8fHww');">
+          <div class="slide-info">
+            <h3>Apotheosis of Hercules</h3>
+            <p>by François Lemoyne (1733) is a grand ceiling painting in the Palace of Versailles. It shows Hercules rising to Mount Olympus, welcomed by the gods.</p>
+          </div>
+        </div>
+        <div class="slide" style="background-image:linear-gradient(rgba(0,0,0,0.5),rgba(0,0,0,0.5),rgba(0,0,0,0.5)), url('https://www.singulart.com/blog/wp-content/uploads/2023/07/image-1140x509.png');">
+          <div class="slide-info">
+            <h3>Guernica</h3>
+            <p>painting by Pablo Picasso. It shows the pain and chaos after the bombing of Guernica during the Spanish Civil War. The artwork is in black and white and is a strong symbol against war.</p>
+          </div>
+        </div>
+        <div class="slide" style="background-image:linear-gradient(rgba(0,0,0,0.5),rgba(0,0,0,0.5),rgba(0,0,0,0.5)), url('https://www.sciencealert.com/images/2024/09/the-starry-night-turbulence.jpg');">
+          <div class="slide-info">
+            <h3>Starry Night</h3>
+            <p>painting by Vincent van Gogh, made in 1889. It shows a swirling night sky over a quiet village. The painting uses bold colors and strong brush strokes. It reflects Van Gogh’s emotions and is one of his most well-known works.</p>
+          </div>
+        </div>
+        <div class="slide" style="background-image:linear-gradient(rgba(0,0,0,0.5),rgba(0,0,0,0.5),rgba(0,0,0,0.5)), url('https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/Claude_Monet_-_Jardin_%C3%A0_Sainte-Adresse.jpg/1200px-Claude_Monet_-_Jardin_%C3%A0_Sainte-Adresse.jpg');">
+          <div class="slide-info">
+            <h3>The Garden</h3>
+            <p>painting by Claude Monet, created in 1867. It shows a peaceful garden with people enjoying the view of the sea. The painting uses bright colors and sunlight, capturing a happy summer day. It reflects Monet’s early Impressionist style.</p>
+          </div>
+        </div>
+        <div class="slide" style="background-image:linear-gradient(rgba(0,0,0,0.5),rgba(0,0,0,0.5),rgba(0,0,0,0.5)), url('https://images1.bonhams.com/image?src=Images/live/2022-05/13/25204206-1-7.jpg&fill=FFFFFF&top=0.245614035087&bottom=0.903508771929&height=480&width=960');">
+          <div class="slide-info">
+            <h3>Entombment</h3>
+            <p> painting by Mahmoud Said, made in 1926. It shows a religious scene of Christ’s burial, with deep emotion and classical style. The work blends European techniques with Egyptian cultural elements, showing Said’s unique artistic vision.</p>
+          </div>
+        </div>
+        <div class="slide" style="background-image:linear-gradient(rgba(0,0,0,0.5),rgba(0,0,0,0.5),rgba(0,0,0,0.5)), url('https://www.singulart.com/blog/wp-content/uploads/2023/08/image-71-1024x858.png');">
+          <div class="slide-info">
+            <h3>Night Watch</h3>
+            <p>by Rembrandt shows Amsterdam’s civic guards in a dynamic, action-packed scene. The painting is famous for its dramatic light and shadow, capturing movement and energy.</p>
+          </div>
+        </div>
+</div>
+      <div class="slider-nav">
+        <button class="prev">◀</button>
+        <button class="next">▶</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="artists" id="artists">
+  <h2>About the Artists</h2>
+  <div class="cards">
+    
+
+    <!-- Card with animation -->
+    <div class="card animated-card">
+        <img src="https://lh3.googleusercontent.com/proxy/8PyVKOqI0QOXLIwKvJlvNdBw_71MzI-WBPml4asVAovLYw5L_oZI0aFtAO6b5819Y0nm175A0SWx-KR0mHsMJxZmka2EHoGFjOM2Si8oYRvM3XRTJXSI51k7GEaH8YK4qJh_cn9oie5vleuoTEq9Plv0"alt="Idea Image" class="card-image"/>
+      <div class="card__content">
+        <p class="card__title">Pablo Picasso</p>
+        <p class="card__description">
+          Spanish painter and sculptor. Known for co-founding Cubism. Famous works: Guernica, Les Demoiselles d’Avignon. Created over 20,000 artworks. Lived mostly in France.
+        </p>
+      </div>
+    </div>
+    <div class="card animated-card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSBXGoProDDT-GIi-wyy1BtLA9MoOOtuUuOy24FPQL07Pxwf9ZytQ9MvW1SIVDadmX5IAU&usqp=CAU"alt="Idea Image" class="card-image"/>
+      <div class="card__content">
+        <p class="card__title">Vincent van Gogh</p>
+        <p class="card__description">
+          Dutch painter from the 1800s. Famous for bold colors and brush strokes. Known works: Starry Night, Sunflowers. Struggled with mental health. Only became famous after his death.
+        </p>
+      </div>
+    </div>
+    <div class="card animated-card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTt6diudhz4UClO9zCpoImE9EO0bhu9f_Z5sG4IZYJAUPOUlS3EsKuMrkLi7RZcAVKT3cPHLv84w4ClUmbY-8-XcQ"alt="Idea Image" class="card-image"/>
+      <div class="card__content">
+        <p class="card__title">Claude Monet</p>
+        <p class="card__description">
+          French painter, founder of Impressionism. Focused on light and nature. Famous work: Water Lilies series. Painted the same scene in different lighting. Loved gardens and outdoor scenes.
+        </p>
+      </div>
+    </div>
+    <div class="card animated-card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQBu52wvPZPeTKDgJIxO2c2oQiFPBG-rwLlTQ&s"alt="Idea Image" class="card-image"/>
+      <div class="card__content">
+        <p class="card__title">Andy Warhol</p>
+        <p class="card__description">
+          American pop artist. Famous for using images of celebrities and products. Iconic works: Marilyn Diptych, Campbell’s Soup Cans. Loved repetition and bold colors. Also made films and managed a studio called “The Factory.”
+        </p>
+      </div>
+    </div>
+    <div class="card animated-card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQz2a-G_bdpdnJpqxJ-_y5PLqitQhofSvUE2rBkrkSm1MZZ2klTZvM7kuSKJ9QHtTJdE-Y&usqp=CAU"alt="Idea Image" class="card-image"/>
+      <div class="card__content">
+        <p class="card__title">Fernando Botero</p>
+        <p class="card__description">
+          Colombian artist. Known for painting and sculpting chubby, exaggerated figures. His style is called “Boterismo.” Mixes humor and criticism in his work. His art often shows Latin American culture.
+        </p>
+      </div>
+    </div>
+    <div class="card animated-card">
+        <img src="https://encrypted-tbn1.gstatic.com/licensed-image?q=tbn:ANd9GcS6yilYse-3Z9ZX4klIE95HOlVaegynJ7cQLM7bs3Xj5HR_EyA23TxawjIPibIew0KRf4sT7OVoedrHhzU"alt="Idea Image" class="card-image"/>
+      <div class="card__content">
+        <p class="card__title">Frida Kahlo</p>
+        <p class="card__description">
+          Mexican painter known for self-portraits. Mixed personal pain with culture and symbolism. Famous work: The Two Fridas. Influenced by Mexican folk art. Had a tough life due to illness and accidents.
+        </p>
+      </div>
+    </div>
+    <div class="card animated-card">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/Salvador_Dal%C3%AD_1939.jpg/1200px-Salvador_Dal%C3%AD_1939.jpg"alt="Idea Image" class="card-image"/>
+      <div class="card__content">
+        <p class="card__title">Salvador Dalí</p>
+        <p class="card__description">
+          Spanish surrealist artist. Known for dream-like, bizarre art. Famous work: The Persistence of Memory. Had a unique mustache and eccentric style. Worked in painting, film, and sculpture.
+        </p>
+      </div>
+    </div>
+    <div class="card animated-card">
+        <img src="https://www.christies.com/-/media/images/features/articles/2017/02/17/said/main-mahmoud-said-egyptian-1897-1964.jpg?h=550&iar=0&w=880&rev=194670da7d3a409b84b99e3cefd2ccd2&hash=0c6b199d8da62ac03b9ec2a6c84c9e29af19e52c"alt="Idea Image" class="card-image"/>
+      <div class="card__content">
+        <p class="card__title">Mahmoud Said</p>
+        <p class="card__description">
+          Egyptian modern artist. Mixed classical style with Egyptian themes. Known for portraits and scenes of daily life. Famous work: The Whirling Dervishes. Helped shape Egyptian modern art.
+        </p>
+      </div>
+    </div>
+  </div>
+  
+</section>
+
+<section class="about-us" id="about-us">
+  <div class="about-us-container">
+    <!-- About Us Content -->
+    <div class="about-us-content">
+      <h2>About Us</h2>
+      <p>
+        Welcome to <strong>ArtVerse</strong>, where creativity meets innovation. Our mission is to bring art to life by showcasing unique artworks, connecting artists, and inspiring art enthusiasts worldwide. Dive into a world of imagination and explore the stories behind every masterpiece.
+      </p>
+      <button class="learn-more-btn" onclick="window.location.href='about us.html'">Learn More</button>
+    </div>
+    <!-- About Us Image -->
+    <div class="about-us-image">
+      <img src="https://images.unsplash.com/photo-1654600338918-f66259d87a6b?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="About Us">
+    </div>
+  </div>
+</section>
+  <footer>
+    <footer>
+      <div class="footer-links">
+        <a href="contact us.html">Contact Us</a>
+        <a href="help.html">FAQ</a>
+        <a href="feedback.html">Feedback</a>
+      </div>
+    <div class="copyright">
+      &copy; 2025 ARTVERES
+    </div>
+  </footer>
+  <script>
+  const slider = document.querySelector(".slider-content");
+  const slides = document.querySelectorAll(".slide");
+  const nextBtn = document.querySelector(".next");
+  const prevBtn = document.querySelector(".prev");
+  let currentIndex = 0;
+
+  function updateSlider() {
+    slider.style.transform = `translateX(-${currentIndex * 100}%)`;
+    slides.forEach((slide, index) => {
+      slide.classList.toggle("active", index === currentIndex);
+    });
+  }
+
+  nextBtn.addEventListener("click", () => {
+    currentIndex = (currentIndex + 1) % slides.length;
+    updateSlider();
+  });
+
+  prevBtn.addEventListener("click", () => {
+    currentIndex = (currentIndex - 1 + slides.length) % slides.length;
+    updateSlider();
+  });
+
+  updateSlider();
+</script>
+</body>
+</html>

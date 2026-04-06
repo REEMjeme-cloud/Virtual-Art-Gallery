@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign Up</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+        url('https://plus.unsplash.com/premium_photo-1706430433607-48f37bdd71b8?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NXx8dmlydHVhbCUyMGFydCUyMGdhbGxlcnklMjBiYWNrZ3JvdW5kfGVufDB8fDB8fHww')
+        no-repeat center center/cover;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      color: white;
+    }
+
+    .signup-container {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 40px;
+      border-radius: 12px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+      text-align: center;
+      width: 100%;
+      max-width: 400px;
+    }
+
+    .signup-container h2 {
+      margin-bottom: 20px;
+      font-size: 1.8em;
+      color: #fff;
+      text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+    }
+
+    .signup-container form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+    .signin-container .input-group {
+      position: relative;
+      margin-bottom: 15px;
+
+    }
+    .signin-container .input-group i {
+      position: absolute;
+      top: 50%;
+      left: 10px;
+      transform: translateY(-50%);
+      color: #ccc;
+      font-size: 1.2em;
+    }
+    .signup-container input {
+      width: 100%;
+      padding: 10px;
+      border: none;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      font-size: 1em;
+      outline: none;
+      position: relative;
+    }
+
+    .signup-container input:focus,
+    .signup-container select:focus {
+      border: 2px solid #eb0000;
+      box-shadow: 0 0 10px #eb0000;
+    }
+
+    .signup-container input::placeholder {
+      color: #ccc;
+    }
+
+    .signup-container button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 10px;
+      background: linear-gradient(45deg, #eb0000);
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+      color: white;
+      font-size: 1em;
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+    .signup-container button:hover {
+      background: linear-gradient(45deg, #eb0000);
+      transform: scale(1.05);
+    }
+
+    .link {
+      text-align: center;
+      margin-top: 15px;
+      font-size: 0.9rem;
+    }
+
+    .link a {
+      color: #eee;
+      text-decoration: underline;
+    }
+
+    .link a:hover {
+      color: gray;
+      text-decoration: underline;
+    }
+
+    .input-group {
+      position: relative;
+    }
+
+    .input-group i {
+      position: absolute;
+      top: 50%;
+      left: 10px;
+      transform: translateY(-50%);
+      color: #ccc;
+      font-size: 1.2em;
+    }
+
+    .input-group input {
+      padding-left: 35px;
+    }
+
+    .signup-container select {
+      background-color: rgba(255, 255, 255, 0.2);
+      color: white;
+      font-size: 14px;
+      padding: 10px;
+      border-radius: 6px;
+      border: none;
+      outline: none;
+    }
+
+    .signup-container select option {
+      background-color: white;
+      color: black;
+    }
+
+    @media (max-width: 480px) {
+      .signup-container {
+        padding: 20px;
+      }
+
+      .signup-container h2 {
+        font-size: 1.5em;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="signup-container">
+    <h2>Create Account</h2>
+    <form id="signupForm">
+      <div class="input-group">
+        <i class="fas fa-user"></i>
+        <input type="text" placeholder="Full Name" required />
+      </div>
+      <div class="input-group">
+        <i class="fas fa-envelope"></i>
+        <input type="email" placeholder="Email" required />
+      </div>
+      <div class="input-group">
+        <i class="fas fa-lock"></i>
+        <input type="password" placeholder="Password" required />
+      </div>
+      <div class="input-group">
+        <i class="fas fa-phone"></i>
+        <input type="tel" placeholder="Phone Number" required />
+      </div>
+      <select required>
+        <option value="" disabled selected>Select your country</option>
+        <option value="Egypt">Egypt</option>
+        <option value="Saudi Arabia">Saudi Arabia</option>
+        <option value="UAE">UAE</option>
+        <option value="Morocco">Morocco</option>
+        <option value="Other">Other</option>
+      </select>
+      <button type="submit">Sign Up</button>
+      <div class="link">
+        Already have an account? <a href="sign in.html">Sign In</a>
+      </div>
+    </form>
+  </div>
+</body>
+</html>
